@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<h2>Carte des projets carbone forestiers</h2>
+
+<div id="map" style="height:600px; margin-top:20px; border-radius:12px;"></div>
+
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    var map = L.map('map').setView([-18.9, 47.5], 6);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    fetch("/geojson/initiatives/")
+        .then(response => response.json())
+        .then(data => {
+
+            const geojson = JSON.parse(data);
+
+            const layer = L.geoJSON(geojson, {
+
+                style: function(feature) {
+                    return {
+                        color: "#1b5e20",
+                        weight: 2,
+                        fillOpacity: 0.3
+                    };
+                },
+
+                onEachFeature: function (feature, layer) {
+                    layer.bindPopup(
+                        "<strong>" + feature.properties.code + "</strong><br>" +
+                        feature.properties.nom + "<br>" +
+                        "Surface: " + feature.properties.surface_ha + " ha"
+                    );
+                }
+            });
+
+            layer.addTo(map);
+
+            if (layer.getBounds().isValid()) {
+                map.fitBounds(layer.getBounds());
+            }
+
+        })
+        .catch(error => console.error("Erreur chargement GeoJSON:", error));
+
+});
+</script>
+
+{% endblock %}

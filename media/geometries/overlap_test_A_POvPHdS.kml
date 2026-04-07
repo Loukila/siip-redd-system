@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>overlap_test_A</name>
+    <Placemark>
+      <name>Zone A</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>
+              47.50,-18.90,0
+              47.60,-18.90,0
+              47.60,-18.80,0
+              47.50,-18.80,0
+              47.50,-18.90,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+  </Document>
+</kml>

@@ -1,0 +1,38 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Overlap_Test"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.55,
+              -18.85
+            ],
+            [
+              47.65,
+              -18.85
+            ],
+            [
+              47.65,
+              -18.75
+            ],
+            [
+              47.55,
+              -18.75
+            ],
+            [
+              47.55,
+              -18.85
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Programme {{ programme.code }}</h2>
+
+<div class="card">
+
+    <p><strong>Nom :</strong> {{ programme.nom }}</p>
+    <p><strong>Standard carbone :</strong> {{ programme.standard_carbone }}</p>
+
+    <p>
+        <strong>Période crédit :</strong>
+        {{ programme.date_debut_credit }} à {{ programme.date_fin_credit }}
+    </p>
+
+    <p><strong>Surface totale :</strong> {{ programme.surface_ha|floatformat:0 }} ha</p>
+
+</div>
+
+<hr>
+
+<h3>Initiatives intégrées</h3>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Nom</th>
+                <th>Type d’activité</th>
+                <th>Statut</th>
+                <th>Surface (ha)</th>
+                <th>Détails</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for initiative in programme.initiatives.all %}
+            {% if initiative.type_structure == "INTEGREE" %}
+            <tr>
+                <td>{{ initiative.code }}</td>
+                <td>{{ initiative.nom }}</td>
+                <td>{{ initiative.get_type_activite_display }}</td>
+                <td>{{ initiative.statut }}</td>
+                <td>{{ initiative.surface_ha|floatformat:0 }}</td>
+                <td>
+                    <a href="{% url 'detail_initiative' initiative.pk %}">
+                        Voir
+                    </a>
+                </td>
+            </tr>
+            {% endif %}
+        {% empty %}
+            <tr>
+                <td colspan="6">Aucune initiative intégrée.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<hr>
+
+<h3>Documents publics</h3>
+
+<div class="card">
+    <ul>
+    {% for doc in programme.documents.all %}
+        {% if not doc.confidentiel %}
+            <li>
+                <a href="{{ doc.fichier.url }}" target="_blank">
+                    {{ doc.get_type_document_display }}
+                </a>
+                {% if doc.description %}
+                    — {{ doc.description }}
+                {% endif %}
+            </li>
+        {% endif %}
+    {% empty %}
+        <li>Aucun document public disponible.</li>
+    {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}

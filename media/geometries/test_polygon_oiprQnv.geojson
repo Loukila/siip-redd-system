@@ -1,0 +1,38 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Test Polygon"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              47.5,
+              -18.9
+            ],
+            [
+              47.6,
+              -18.9
+            ],
+            [
+              47.6,
+              -18.8
+            ],
+            [
+              47.5,
+              -18.8
+            ],
+            [
+              47.5,
+              -18.9
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Bienvenue</h2>
+
+{% if contenu_global %}
+    <p>{{ contenu_global.texte_presentation }}</p>
+{% else %}
+    <p>Bienvenue sur le système d'information SIIP.</p>
+{% endif %}
+
+{% endblock %}

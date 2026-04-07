@@ -1,0 +1,17 @@
+/* ============================
+   LARGEUR GENERALE ADMIN
+============================ */
+
+.change-form {
+    max-width: 100%;
+}
+
+/* ============================
+   INLINE CONTAINER PROPRE
+============================ */
+
+.inline-group {
+    overflow-x: visible;
+}
+
+

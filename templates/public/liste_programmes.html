@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Programmes</title>
+</head>
+<body>
+
+<h1>Liste des Programmes</h1>
+
+<ul>
+    {% for programme in programmes %}
+        <li>
+            <a href="{% url 'detail_programme' programme.pk %}">
+                {{ programme.code }} - {{ programme.nom }}
+            </a>
+        </li>
+    {% empty %}
+        <li>Aucun programme enregistré.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'accueil' %}">Retour accueil</a>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+/* ===== RESET ===== */
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f6f8;
+}
+
+/* ===== CONTAINER ===== */
+
+.csite-ontainer {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* ===== HEADER ===== */
+
+header {
+    background: white;
+    border-bottom: 4px solid #1b5e20;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-center h1 {
+    margin: 0;
+    font-size: 20px;
+    color: #1b5e20;
+    font-weight: 600;
+}
+
+img.logo {
+    height: 60px;
+}
+
+/* ===== NAVIGATION ===== */
+
+nav {
+    background: linear-gradient(90deg, #1b5e20, #2e7d32);
+    padding: 14px 40px;
+}
+
+nav a {
+    color: white;
+    margin-right: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+nav a:hover {
+    opacity: 0.8;
+}
+
+/* ===== LOGIN LINK ===== */
+
+.login-link {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+}
+
+.login-link a {
+    color: #1b5e20;
+    font-weight: 600;
+}
+
+/* ===== CARDS (projets) ===== */
+
+.card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    transition: 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+/* ===== TABLE ===== */
+
+.site-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.site-container th {
+    background-color: #1b5e20;
+    color: white;
+    text-align: left;
+    padding: 12px;
+}
+
+.site-container td {
+    padding: 12px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    background: #1b5e20;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+}

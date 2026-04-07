@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>initiative_test_1</name>
+    <Placemark>
+      <name>Zone 1</name>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>
+              47.50,-18.90,0
+              47.55,-18.90,0
+              47.55,-18.85,0
+              47.50,-18.85,0
+              47.50,-18.90,0
+            </coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+  </Document>
+</kml>

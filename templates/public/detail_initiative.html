@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Initiative {{ initiative.code }}</h2>
+
+<div class="card">
+
+    <p><strong>Nom :</strong> {{ initiative.nom }}</p>
+    <p><strong>Type :</strong> {{ initiative.get_type_activite_display }}</p>
+    <p><strong>Structure :</strong> {{ initiative.get_type_structure_display }}</p>
+    <p><strong>Statut actuel :</strong> {{ initiative.statut }}</p>
+
+    <p><strong>Standard carbone :</strong> {{ initiative.standard_carbone }}</p>
+    <p><strong>Entité détentrice :</strong> {{ initiative.entite_detentrice_titre }}</p>
+
+    <p>
+        <strong>Période crédit :</strong>
+        {{ initiative.date_debut_credit }} à {{ initiative.date_fin_credit }}
+    </p>
+
+    <p><strong>Surface :</strong> {{ initiative.surface_ha|floatformat:0 }} ha</p>
+
+</div>
+
+<hr>
+
+<h3>Périodes MNV</h3>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Année début</th>
+                <th>Année fin</th>
+                <th>Volume estimé</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for periode in initiative.periode_set.all %}
+            <tr>
+                <td>{{ periode.annee_debut }}</td>
+                <td>{{ periode.annee_fin }}</td>
+                <td>{{ periode.volume_estime }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="3">Aucune période enregistrée.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<hr>
+
+<h3>Distribution des bénéfices</h3>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Fonds reçus</th>
+                <th>Fonds distribués</th>
+                <th>% distribué</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for dist in initiative.distributionbenefice_set.all %}
+            <tr>
+                <td>{{ dist.fonds_recus }}</td>
+                <td>{{ dist.fonds_distribues }}</td>
+                <td>{{ dist.pourcentage_distribue }}%</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="3">Aucune distribution enregistrée.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<hr>
+
+<h3>Historique des statuts</h3>
+
+<div class="card">
+    <ul>
+    {% for statut in initiative.statutinitiative_set.all %}
+        <li>
+            {{ statut.get_statut_display }} — {{ statut.date_statut }}
+        </li>
+    {% empty %}
+        <li>Aucun statut enregistré.</li>
+    {% endfor %}
+    </ul>
+</div>
+
+<hr>
+
+<h3>Documents publics</h3>
+
+<div class="card">
+    <ul>
+    {% for doc in initiative.documents.all %}
+        {% if not doc.confidentiel %}
+            <li>
+                <a href="{{ doc.fichier.url }}" target="_blank">
+                    {{ doc.get_type_document_display }}
+                </a>
+                {% if doc.description %}
+                    — {{ doc.description }}
+                {% endif %}
+            </li>
+        {% endif %}
+    {% empty %}
+        <li>Aucun document public disponible.</li>
+    {% endfor %}
+    </ul>
+</div>
+
+<hr>
+
+<h3>Sauvegardes</h3>
+
+<div class="card">
+    <ul>
+    {% for s in initiative.sauvegardes.all %}
+        <li>
+            <strong>{{ s.get_type_sauvegarde_display }}</strong><br>
+            {{ s.description }}
+
+            {% if s.risque_identifie %}
+                <br><em style="color:red;">Risque identifié</em>
+            {% endif %}
+
+            {% if s.document %}
+                <br>
+                <a href="{{ s.document.url }}" target="_blank">
+                    Voir document associé
+                </a>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>Aucune sauvegarde enregistrée.</li>
+    {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}
